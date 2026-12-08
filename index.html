@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d7680">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SupportDesk">
+<title>SupportDesk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Écran de verrouillage / première configuration -->
+<section id="gate" class="gate" aria-live="polite">
+  <div class="gate-card">
+    <img src="icons/icon-192.png" alt="" class="gate-logo" width="72" height="72">
+    <h1 id="gateTitle">SupportDesk</h1>
+    <p id="gateLead" class="muted">Chargement…</p>
+    <form id="gateForm" class="gate-form" hidden autocomplete="off">
+      <label class="field"><span>Mot de passe</span>
+        <input id="gatePass" type="password" autocomplete="current-password" required minlength="10" enterkeyhint="go"></label>
+      <label class="field" id="gateConfirmRow" hidden><span>Confirmer le mot de passe</span>
+        <input id="gateConfirm" type="password" autocomplete="new-password" minlength="10"></label>
+      <label class="check" id="gateAckRow" hidden><input id="gateAck" type="checkbox">
+        <span>J'ai compris : sans ce mot de passe, les données sont perdues. Personne ne peut le récupérer.</span></label>
+      <p id="gateError" class="error" role="alert" hidden></p>
+      <button id="gateSubmit" class="button primary big" type="submit">Déverrouiller</button>
+    </form>
+    <div id="gateExtra" class="gate-extra" hidden>
+      <button id="gateRestore" class="button ghost" type="button">Restaurer une sauvegarde</button>
+    </div>
+    <p id="gateNote" class="small muted"></p>
+  </div>
+</section>
+
+<!-- Application -->
+<div id="app" class="app" hidden>
+  <aside id="side" class="side" aria-label="Menu">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="32" height="32"><span>SupportDesk</span></div>
+    <nav id="nav" class="nav"></nav>
+    <button id="lockBtn" class="nav-item lock-item" type="button"></button>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Ouvrir le menu"></button>
+      <h2 id="viewTitle" class="view-title">Accueil</h2>
+      <label class="search"><span class="visually-hidden">Rechercher</span>
+        <input id="search" type="search" placeholder="Rechercher partout" autocomplete="off" enterkeyhint="search"></label>
+      <button id="addBtn" class="button primary add-btn" type="button"></button>
+    </header>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="dlg" class="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="updateBar" class="update-bar" hidden>
+  <span>Une nouvelle version est prête.</span>
+  <button id="updateBtn" class="button primary" type="button">Mettre à jour</button>
+</div>
+
+<input id="fileInput" type="file" multiple hidden>
+<input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+<input id="audioInput" type="file" accept="audio/*" hidden>
+<input id="backupInput" type="file" accept=".json,application/json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
